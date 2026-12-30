@@ -5,12 +5,20 @@
       "root": "scripts/client/"
     },
     "backend": {
-      "root": "server/"
+      "root": "server/",
+      "entrypoint": "src/server.js",
+      "framework": "express"
     }
   },
   "rewrites": [
     {
       "source": "/api/(.*)",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/socket.io/(.*)",
       "destination": {
         "service": "backend"
       }
